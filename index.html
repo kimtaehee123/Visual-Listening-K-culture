@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 산업 리포트 — 시각적 청취와 K-컬쳐의 숏폼 지배력</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Noto+Serif+KR:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --surface: #faf7f2;
+    --surface2: #ede8de;
+    --accent: #c0392b;
+    --accent2: #2c3e50;
+    --accent3: #8b6914;
+    --text: #1a1710;
+    --muted: #8a8070;
+    --border: rgba(26,23,16,0.12);
+    --grid: rgba(26,23,16,0.04);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── PAPER TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-size: 300px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after { display: none; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    overflow: hidden;
+    z-index: 1;
+    background: var(--surface);
+    border-bottom: 3px solid var(--text);
+  }
+
+  .hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.8rem 6vw;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .hero-issue {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: none;
+    z-index: -1;
+  }
+
+  /* decorative large K */
+  .hero-deco-k {
+    position: absolute;
+    right: -0.05em;
+    top: 50%;
+    transform: translateY(-60%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18rem, 35vw, 42rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--bg);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .hero-lines { display: none; }
+
+  .hero-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 6vw;
+  }
+
+  .meta-bar {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both 0.2s;
+    border-left: 2px solid var(--accent);
+    padding-left: 0.9rem;
+  }
+
+  .meta-bar span { color: var(--text); }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.7rem, 1.3vw, 0.82rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.8s ease both 0.4s;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 7.5vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.8s ease both 0.6s;
+    color: var(--text);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-title .outline {
+    -webkit-text-stroke: 1.5px var(--text);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 520px;
+    font-size: clamp(0.9rem, 1.3vw, 1rem);
+    color: var(--muted);
+    animation: fadeUp 0.8s ease both 0.8s;
+    font-weight: 400;
+    line-height: 1.8;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .hero-footer {
+    padding: 1.5rem 6vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    animation: fadeUp 0.8s ease both 1s;
+  }
+
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-line {
+    width: 50px;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: slideLine 2s ease-in-out infinite;
+  }
+
+  @keyframes slideLine {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 8vh 6vw;
+  }
+
+  .section-label {
+    font-size: 0.63rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .section-label::before {
+    content: '— ';
+    color: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1.12;
+    margin-bottom: 3rem;
+    color: var(--text);
+  }
+
+  /* ── OVERVIEW ── */
+  .overview {
+    background: var(--surface);
+    border-top: 3px solid var(--text);
+  }
+
+  .overview-inner {
+    max-width: 820px;
+  }
+
+  .overview-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    line-height: 1.9;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .highlight-pill {
+    display: inline;
+    background: none;
+    border: none;
+    color: var(--accent);
+    padding: 0;
+    font-weight: 600;
+    font-size: 1em;
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  .highlight-pill.blue {
+    color: var(--accent2);
+    border-bottom-color: var(--accent2);
+  }
+
+  /* ── TRENDS ── */
+  .trends { background: var(--bg); }
+
+  .trends-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .trend-card {
+    background: var(--surface);
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .trend-card:last-child { border-bottom: none; }
+
+  .trend-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--card-accent, var(--accent));
+    display: none;
+  }
+
+  .trend-card:hover { background: var(--surface2); }
+
+  .trend-card:hover .trend-bg-num { opacity: 0.05; }
+
+  .trend-card:nth-child(1) { --card-accent: var(--accent); }
+  .trend-card:nth-child(2) { --card-accent: var(--accent2); }
+  .trend-card:nth-child(3) { --card-accent: var(--accent3); }
+
+  .trend-bg-num {
+    position: absolute;
+    right: -0.05em;
+    bottom: -0.15em;
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    line-height: 1;
+    color: var(--text);
+    opacity: 0.03;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .trend-num {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--card-accent, var(--accent));
+    margin-bottom: 0.6rem;
+  }
+
+  .trend-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .trend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .trend-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .trend-item:first-child { border-top: none; padding-top: 0; }
+
+  .trend-item-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3em 0.7em;
+    border: 1px solid var(--card-accent, var(--accent));
+    color: var(--card-accent, var(--accent));
+    white-space: nowrap;
+    margin-top: 0.2rem;
+    font-weight: 500;
+  }
+
+  .trend-item-content strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+
+  .trend-item-content p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── TABLE ── */
+  .table-section {
+    background: var(--surface);
+    border-top: 3px double var(--border);
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.78rem, 1.2vw, 0.9rem);
+  }
+
+  .compare-table thead tr {
+    border-bottom: 2px solid var(--text);
+  }
+
+  .compare-table th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .compare-table th:first-child { color: var(--text); }
+
+  .compare-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+
+  .compare-table tbody tr:hover { background: var(--surface2); }
+
+  .compare-table td {
+    padding: 1.1rem 1.5rem;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .compare-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .before-tag {
+    display: inline-block;
+    background: rgba(26,23,16,0.06);
+    border: 1px solid var(--border);
+    padding: 0.25em 0.6em;
+    font-size: 0.82em;
+    color: var(--muted);
+  }
+
+  .after-tag {
+    display: inline-block;
+    background: rgba(192,57,43,0.08);
+    border: 1px solid rgba(192,57,43,0.3);
+    padding: 0.25em 0.6em;
+    font-size: 0.82em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── STRATEGY ── */
+  .strategy { background: var(--bg); }
+
+  .quote-block {
+    border-left: 4px solid var(--text);
+    padding: 1.8rem 3rem;
+    margin: 0 0 4rem;
+    background: var(--surface);
+  }
+
+  .quote-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  .strategy-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .strategy-item {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 2.5rem 2.8rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .strategy-item:last-child { border-right: none; }
+
+  .strategy-item:hover { background: var(--surface2); }
+
+  .strategy-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--border);
+    position: absolute;
+    top: 1.2rem; right: 1.8rem;
+    font-weight: 900;
+  }
+
+  .strategy-icon {
+    width: 32px; height: 3px;
+    background: var(--accent);
+    margin-bottom: 1.8rem;
+  }
+
+  .strategy-item:nth-child(2) .strategy-icon { background: var(--accent2); }
+  .strategy-item:nth-child(3) .strategy-icon { background: var(--accent3); }
+
+  .strategy-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+  }
+
+  .strategy-item p {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 3px solid var(--text);
+    padding: 2.5rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--text);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .footer-meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    text-align: right;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 6vw;
+    position: relative; z-index: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (min-width: 900px) {
+    .trends-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .trend-card:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .meta-bar { flex-wrap: wrap; gap: 0.8rem; }
+    .trend-card { padding: 2rem 1.8rem; }
+    .compare-table { font-size: 0.75rem; }
+    .compare-table th, .compare-table td { padding: 0.8rem 0.8rem; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-meta { text-align: center; }
+  }
+
+  /* Ticker */
+  .ticker-wrap {
+    background: var(--text);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .ticker {
+    display: inline-block;
+    padding: 0.6rem 0;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+    margin: 0 2rem;
+    font-weight: 400;
+  }
+
+  .ticker span.sep {
+    color: rgba(245,240,232,0.2);
+    margin: 0;
+  }
+
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-header">
+    <div class="hero-logo">K·Culture Review</div>
+    <div class="hero-issue">Vol. 2026 — Issue 03</div>
+  </div>
+
+  <div class="hero-deco-k">K</div>
+
+  <div class="hero-body">
+    <div class="meta-bar">
+      <span>발행일: 2026. 03. 25</span>
+      <span>엔터테인먼트 · IT · 마케팅</span>
+      <span>INDUSTRY REPORT</span>
+    </div>
+
+    <p class="hero-eyebrow">2026 산업 리포트</p>
+
+    <h1 class="hero-title">
+      시각적 청취<br>
+      <em>Visual Listening</em><br>
+      <span class="outline">&amp; K-컬쳐</span>
+    </h1>
+
+    <p class="hero-sub">음악 소비 패러다임의 근본적 변화와 숏폼이 이끄는 K-컬쳐의 글로벌 지배력을 분석합니다.</p>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      스크롤하여 읽기
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>숏폼 지배력</span><span class="sep">·</span>
+    <span>K-POP 트렌드</span><span class="sep">·</span>
+    <span>Visual Hook</span><span class="sep">·</span>
+    <span>슈퍼팬 이코노미</span><span class="sep">·</span>
+    <span>AI 협업 소비</span><span class="sep">·</span>
+    <span>트랜스미디어</span><span class="sep">·</span>
+    <span>IP 라이선싱</span><span class="sep">·</span>
+    <span>디지털 굿즈</span><span class="sep">·</span>
+    <span>글로벌 현지화</span><span class="sep">·</span>
+    <span>숏폼 지배력</span><span class="sep">·</span>
+    <span>K-POP 트렌드</span><span class="sep">·</span>
+    <span>Visual Hook</span><span class="sep">·</span>
+    <span>슈퍼팬 이코노미</span><span class="sep">·</span>
+    <span>AI 협업 소비</span><span class="sep">·</span>
+    <span>트랜스미디어</span><span class="sep">·</span>
+    <span>IP 라이선싱</span><span class="sep">·</span>
+    <span>디지털 굿즈</span><span class="sep">·</span>
+    <span>글로벌 현지화</span><span class="sep">·</span>
+  </div>
+</div>
+
+<!-- ── 개요 ── -->
+<section class="overview">
+  <div class="overview-inner">
+    <p class="section-label">Section 01 — 개요</p>
+    <h2 class="section-title reveal">음악 소비 패러다임의<br>근본적 변화</h2>
+    <p class="overview-text reveal">
+      2026년 현재, 음악은 단순히 '귀로 듣는 예술'을 넘어
+      <span class="highlight-pill">영상을 완성하는 부품</span>이자
+      <span class="highlight-pill blue">라이프스타일 인증 도구</span>로 완전히 탈바꿈했습니다.
+      특히 K-컬쳐(K-Pop, K-Drama 등)는 이러한 변화를 가장 기민하게 비즈니스 모델에 이식하며
+      글로벌 시장의 '트렌드 세터' 지위를 공고히 하고 있습니다.
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 핵심 트렌드 ── -->
+<section class="trends">
+  <p class="section-label">Section 02 — 분석</p>
+  <h2 class="section-title reveal">3대 핵심 트렌드</h2>
+
+  <div class="trends-grid">
+
+    <!-- 트렌드 1 -->
+    <div class="trend-card reveal">
+      <div class="trend-bg-num">01</div>
+      <p class="trend-num">TREND 01</p>
+      <h3 class="trend-title">숏폼이 설계한 곡의 구조</h3>
+      <div class="trend-items">
+        <div class="trend-item">
+          <span class="trend-item-tag">Viral Hook</span>
+          <div class="trend-item-content">
+            <strong>15초의 승부</strong>
+            <p>과거 3~4분이었던 K-팝 음원의 평균 길이가 2026년 현재 2분 초반대(예: ILLIT 'Not Cute Anymore' 2분 12초)로 짧아졌습니다.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <span class="trend-item-tag">역발상</span>
+          <div class="trend-item-content">
+            <strong>선(先) 안무, 후(後) 작곡</strong>
+            <p>숏폼 챌린지에 적합한 시각적 포인트(Visual Hook)를 먼저 설정한 뒤, 그에 맞춰 곡을 제작하는 '역발상 공정'이 엔터사의 표준이 되었습니다.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <span class="trend-item-tag">Speed Up</span>
+          <div class="trend-item-content">
+            <strong>배속 음원 공식화</strong>
+            <p>숏폼의 속도감에 맞춘 배속 버전 음원을 정식 발매하여 스트리밍 점유율을 극대화합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 트렌드 2 -->
+    <div class="trend-card reveal">
+      <div class="trend-bg-num">02</div>
+      <p class="trend-num">TREND 02</p>
+      <h3 class="trend-title">음악의 '트랜스미디어' 소비와<br>K-IP 확장</h3>
+      <div class="trend-items">
+        <div class="trend-item">
+          <span class="trend-item-tag">IP 확장</span>
+          <div class="trend-item-content">
+            <strong>콘텐츠 경계 붕괴</strong>
+            <p>&lt;KPop Demon Hunters&gt; 같은 넷플릭스 애니메이션이나 웹툰 속 가상 그룹의 곡이 실제 빌보드 차트를 점령합니다.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <span class="trend-item-tag">경험</span>
+          <div class="trend-item-content">
+            <strong>경험의 확장</strong>
+            <p>소비자들은 음악을 들으며 동시에 디지털 패션 아이템을 구매하거나, 성수동 등 오프라인 팝업 스토어에서 시각적 세계관을 직접 체험합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 트렌드 3 -->
+    <div class="trend-card reveal">
+      <div class="trend-bg-num">03</div>
+      <p class="trend-num">TREND 03</p>
+      <h3 class="trend-title">슈퍼팬 이코노미와 AI의 결합</h3>
+      <div class="trend-items">
+        <div class="trend-item">
+          <span class="trend-item-tag">UGC</span>
+          <div class="trend-item-content">
+            <strong>능동적 프로슈머</strong>
+            <p>단순 청취자를 넘어 2차 창작물(UGC)을 생산하는 팬들이 시장을 주도합니다.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <span class="trend-item-tag">AI 협업</span>
+          <div class="trend-item-content">
+            <strong>AI 협업 소비</strong>
+            <p>팬들이 AI 도구를 활용해 아티스트의 목소리로 커버곡을 만들거나 리믹스하는 문화를 엔터사가 공식 플랫폼(위버스 등) 안으로 수용하며 새로운 수익을 창출합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 산업적 상관관계 ── -->
+<section class="table-section">
+  <p class="section-label">Section 03 — 비교</p>
+  <h2 class="section-title reveal">K-컬쳐와 음악 소비의<br>산업적 상관관계</h2>
+
+  <div class="reveal" style="overflow-x:auto;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>분석 항목</th>
+          <th>과거 (2020~2023)</th>
+          <th>현재 (2026)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>성공 지표</td>
+          <td><span class="before-tag">음원 차트 1위, MV 조회수</span></td>
+          <td><span class="after-tag">숏폼 챌린지 생성 수, 틱톡 도달률</span></td>
+        </tr>
+        <tr>
+          <td>음악의 역할</td>
+          <td><span class="before-tag">감상용 독립 콘텐츠</span></td>
+          <td><span class="after-tag">영상 제작용 시각 소스(BGM)</span></td>
+        </tr>
+        <tr>
+          <td>팬덤 활동</td>
+          <td><span class="before-tag">단순 스트리밍(스밍)</span></td>
+          <td><span class="after-tag">2차 창작(UGC) 및 커뮤니티 기여</span></td>
+        </tr>
+        <tr>
+          <td>비즈니스 모델</td>
+          <td><span class="before-tag">음반/콘서트 위주</span></td>
+          <td><span class="after-tag">IP 라이선싱, 경험 커머스, 디지털 굿즈</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── 전략적 제언 ── -->
+<section class="strategy">
+  <p class="section-label">Section 04 — 제언</p>
+  <h2 class="section-title reveal">전략적 제언 및 결론</h2>
+
+  <div class="quote-block reveal">
+    <p>"음악은 이제 완결된 결과물이 아니라,<br>팬들이 놀 수 있는 '재료'가 되어야 한다."</p>
+  </div>
+
+  <div class="strategy-list">
+    <div class="strategy-item reveal">
+      <div class="strategy-num">01</div>
+      <div class="strategy-icon"></div>
+      <h3>시각 중심 제작 (Visual-First)</h3>
+      <p>청각적 완성도만큼이나 숏폼에서 '어떻게 보일 것인가'에 대한 비주얼 디렉팅이 프로듀싱의 핵심이 되어야 합니다.</p>
+    </div>
+    <div class="strategy-item reveal">
+      <div class="strategy-num">02</div>
+      <div class="strategy-icon"></div>
+      <h3>데이터 기반 큐레이션</h3>
+      <p>알고리즘 피로도를 느끼는 사용자들을 위해 '맥락(Context)' 중심의 플레이리스트(운동, 공부, 수면 전용 K-팝) 전략이 유효합니다.</p>
+    </div>
+    <div class="strategy-item reveal">
+      <div class="strategy-num">03</div>
+      <div class="strategy-icon"></div>
+      <h3>글로벌 현지화 (K-DNA)</h3>
+      <p>한국인 멤버가 없어도 K-팝의 제작 시스템(트레이닝, 시각 마케팅)을 이식한 로컬 그룹(Dear Alice, Santos Bravos 등)을 통해 시장을 무한 확장해야 합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">K-CULTURE REPORT 2026</div>
+  <div class="footer-meta">
+    <p>발행일: 2026년 3월 25일</p>
+    <p>분야: 엔터테인먼트 · IT · 마케팅 트렌드</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
